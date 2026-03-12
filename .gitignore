@@ -1,0 +1,11 @@
+envs/
+refs/GLSL-spec/
+build/
+
+__pycache__/
+*.pyc
+
+vulkan-coop-query/coop_query
+vulkan-coop-query/run_coopmat_fp16
+vulkan-coop-query/run_coopmat_int8
+vulkan-coop-query/*.spv
