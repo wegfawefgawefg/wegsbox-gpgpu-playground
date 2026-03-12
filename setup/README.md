@@ -16,6 +16,7 @@ These scripts are intended to make the repository GitHub-friendly by recreating 
 - `fetch_glsl_spec.sh`: clone or update the GLSL reference repo
 - `build_vulkan_examples.sh`: compile the Vulkan query/tests and generate SPIR-V into `build/`
 - `cleanup_local_artifacts.sh`: delete regenerated local artifacts such as `envs/`, `build/`, cloned refs, and generated Vulkan binaries
+- `render_logo_png.sh`: render `assets/logo.svg` to `assets/logo.png` using headless Chrome
 
 ## Typical flows
 

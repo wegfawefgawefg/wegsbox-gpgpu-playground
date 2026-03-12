@@ -1,15 +1,19 @@
-# GPGPU
+<p align="center">
+  <img src=".github/assets/logo.png" alt="wegsbox-gpgpu-playground logo" width="240">
+</p>
+
+# wegsbox-gpgpu-playground
 
 ROCm, PyTorch ROCm, Vulkan cooperative-matrix, and FP8 experiments for the RX 9070 XT.
 
 ## Docs
 
-- Main docs index: `/home/vega/Coding/GPGPU/docs/README.md`
-- Current system state: `/home/vega/Coding/GPGPU/docs/SYSTEM_STATE.md`
-- Experiment history: `/home/vega/Coding/GPGPU/docs/EXPERIMENT_LOG.md`
-- FP8 summary: `/home/vega/Coding/GPGPU/docs/FP8_FINDINGS.md`
-- Contribution targets: `/home/vega/Coding/GPGPU/docs/CONTRIBUTION_PLAN.md`
-- Dependencies and bootstrap: `/home/vega/Coding/GPGPU/docs/DEPENDENCIES.md`
+- Main docs index: [docs/README.md](docs/README.md)
+- Current system state: [docs/SYSTEM_STATE.md](docs/SYSTEM_STATE.md)
+- Experiment history: [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md)
+- FP8 summary: [docs/FP8_FINDINGS.md](docs/FP8_FINDINGS.md)
+- Contribution targets: [docs/CONTRIBUTION_PLAN.md](docs/CONTRIBUTION_PLAN.md)
+- Dependencies and bootstrap: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md)
 
 ## GitHub-Friendly Artifacts
 
@@ -20,8 +24,8 @@ This repository is set up so that large/generated artifacts can stay local and b
 - `build/` is ignored
 - compiled Vulkan binaries and `.spv` files are ignored
 
-Use the component setup scripts in `/home/vega/Coding/GPGPU/setup` to recreate only the parts you care about.
-If you want to reclaim local disk space later, use `/home/vega/Coding/GPGPU/setup/cleanup_local_artifacts.sh`.
+Use the component setup scripts in [`setup/`](setup/) to recreate only the parts you care about.
+If you want to reclaim local disk space later, use [`setup/cleanup_local_artifacts.sh`](setup/cleanup_local_artifacts.sh).
 
 ## Layout
 
@@ -37,25 +41,25 @@ If you want to reclaim local disk space later, use `/home/vega/Coding/GPGPU/setu
 ## Run
 
 ```bash
-/home/vega/Coding/GPGPU/envs/torch-rocm72/bin/python /home/vega/Coding/GPGPU/scripts/fp8_probe.py
+./envs/torch-rocm72/bin/python ./scripts/fp8_probe.py
 ```
 
 ```bash
-/home/vega/Coding/GPGPU/envs/torch-rocm72/bin/python /home/vega/Coding/GPGPU/scripts/matmul_bench.py --size 2048 --iters 10
+./envs/torch-rocm72/bin/python ./scripts/matmul_bench.py --size 2048 --iters 10
 ```
 
 ```bash
-/home/vega/Coding/GPGPU/envs/torch-rocm72/bin/python /home/vega/Coding/GPGPU/scripts/matmul_bench.py --sizes 1024,2048,4096 --iters 10 --csv /home/vega/Coding/GPGPU/results/matmul.csv
+./envs/torch-rocm72/bin/python ./scripts/matmul_bench.py --sizes 1024,2048,4096 --iters 10 --csv ./results/matmul.csv
 ```
 
 ```bash
-/home/vega/Coding/GPGPU/envs/torch-rocm72/bin/python /home/vega/Coding/GPGPU/scripts/te_probe.py
+./envs/torch-rocm72/bin/python ./scripts/te_probe.py
 ```
 
 Current result on the RX 9070 XT: the TE PyTorch frontend imports after building the `transformer_engine_torch` wheel, but FP8 execution is gated with `Device arch gfx94x or gfx95x required for FP8 execution.`
 
 ```bash
-/home/vega/Coding/GPGPU/vulkan-coop-query/coop_query
-/home/vega/Coding/GPGPU/vulkan-coop-query/run_coopmat_fp16
-/home/vega/Coding/GPGPU/vulkan-coop-query/run_coopmat_int8
+./build/vulkan-coop-query/coop_query
+./build/vulkan-coop-query/run_coopmat_fp16
+./build/vulkan-coop-query/run_coopmat_int8
 ```
